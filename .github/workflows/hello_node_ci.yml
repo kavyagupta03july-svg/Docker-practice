@@ -49,7 +49,9 @@ jobs:
         - name: Build and Push Docker Image
           uses: docker/build-push-action@v6
           with:
-              context: docker/app1-hello/node
-              push: true
-              tags: ${{ secrets.DOCKERHUB_USERNAME }}/hello-node:latest
+            context: docker/app1-hello/node
+            push: true
+            tags: |
+              kavyagupta3343/hello-node:latest
+              kavyagupta3343/hello-node:${{ github.sha }}
                   
